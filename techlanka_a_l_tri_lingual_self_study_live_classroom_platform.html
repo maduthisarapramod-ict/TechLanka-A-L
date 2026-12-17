@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="si" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechLanka A/L | Tri-Lingual Self-Study & Live Classroom</title>
+
+  <!-- Google Fonts: Inter, Noto Sans Sinhala & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Icons, Charts, Confetti, QR Code, PDF Export -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .float-xp { animation: floatUp 1.5s ease-out forwards; }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      20% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+      100% { opacity: 0; transform: translateY(-54px) scale(1); }
+    }
+
+    .reaction-float { animation: reactionRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes reactionRise {
+      0% { opacity: 0; transform: translateY(20px) scale(0.6) rotate(-8deg); }
+      15% { opacity: 1; transform: translateY(-10px) scale(1.2) rotate(6deg); }
+      100% { opacity: 0; transform: translateY(-210px) scale(1) rotate(-6deg); }
+    }
+
+    .podium-rise { animation: podiumRise 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes podiumRise { from { transform: translateY(36px) scale(0.92); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    .svg-diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-paper, #printable-paper * { visibility: visible !important; }
+      #printable-paper {
+        position: absolute !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; margin: 0 !important; padding: 14px !important;
+        background: #ffffff !important; color: #000000 !important; border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+  <!-- FIRST-TIME 3-STEP ONBOARDING WIZARD -->
+  <div id="onboarding-overlay" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div id="onboarding-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 fade-in my-auto"></div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="flex flex-1 min-h-screen">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 sticky top-0 h-screen z-30 no-print">
+      <div class="p-4 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-base tracking-tight truncate">TechLanka <span class="text-indigo-600 dark:text-indigo-400">A/L</span></div>
+          <div class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">100% Free Edition</div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="sidebar-nav"></nav>
+
+      <div class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+        <div id="network-mode-pill" class="px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-2 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Local Multi-Tab Live</span>
+        </div>
+        <button onclick="App.openPomodoro()" class="w-full p-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-between hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center"><i data-lucide="timer" class="w-4 h-4"></i></div>
+            <div class="text-left">
+              <div class="text-xs font-bold">Pomodoro</div>
+              <div id="sidebar-pomo-status" class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold">25:00 Focus</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2 lg:hidden">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          </div>
+          <span class="font-extrabold text-sm">TechLanka</span>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-2">
+          <span id="header-stream-pill" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 text-xs font-bold">SFT • ET • ICT</span>
+          <span id="header-teacher-badge" class="hidden px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-xs font-extrabold">👨‍🏫 Teacher Mode</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- 3-Way Instant Language Switcher -->
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700" id="header-lang-switcher">
+            <button onclick="App.setLang('si')" data-lang="si" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all">සිං</button>
+            <button onclick="App.setLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all">EN</button>
+            <button onclick="App.setLang('ta')" data-lang="ta" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all">தமிழ்</button>
+          </div>
+
+          <button id="sound-toggle-btn" onclick="App.toggleSound()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="Sound">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button id="theme-toggle-btn" onclick="App.toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="Theme">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="App.navigate('profile')" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-xs font-extrabold text-indigo-700 dark:text-indigo-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span id="header-xp">0 XP</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="app-content" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 pb-24 lg:pb-10"></main>
+
+      <!-- PERSISTENT CREATOR CREDIT FOOTER -->
+      <footer class="no-print border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm py-3.5 px-4 mb-16 lg:mb-0">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+          <div id="footer-credit-text" class="text-xs font-bold text-slate-700 dark:text-slate-300">
+            නිර්මාණය: Pramod Maduthisara - Uva Wellassa, Sri Lanka - BICT
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-extrabold">
+            100% Free Edition
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 flex justify-around items-center shadow-lg no-print"></nav>
+
+  <!-- Pomodoro Modal -->
+  <div id="pomodoro-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center space-y-5 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="timer" class="w-5 h-5 text-indigo-600"></i> Pomodoro</h3>
+        <button onclick="App.closePomodoro()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex justify-center gap-2">
+        <button onclick="App.setPomodoroMode('focus25')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">25/5</button>
+        <button onclick="App.setPomodoroMode('focus50')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white">50/10</button>
+        <button onclick="App.setPomodoroMode('break')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">5 min</button>
+      </div>
+      <div class="relative w-40 h-40 mx-auto flex items-center justify-center">
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-800" />
+          <circle id="pomo-ring" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" class="text-indigo-600 transition-all duration-500" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <div id="pomo-time-text" class="text-3xl font-extrabold font-mono">25:00</div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-3">
+        <button id="pomo-start-btn" onclick="App.togglePomodoro()" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center gap-2"><i data-lucide="play" class="w-4 h-4"></i> Start</button>
+        <button onclick="App.resetPomodoro()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Celebrations, Reactions, Toasts, Loading -->
+  <div id="celebration-layer" class="fixed inset-0 pointer-events-none z-50 flex items-center justify-center"></div>
+  <div id="reaction-layer" class="fixed inset-x-0 bottom-20 pointer-events-none z-50 flex justify-center"></div>
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+  <div id="loading-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 max-w-sm w-full text-center">
+      <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3"></div>
+      <h4 id="loading-title" class="text-sm font-bold">Loading...</h4>
+      <p id="loading-subtitle" class="text-xs text-slate-500 mt-1"></p>
+      <div id="loading-progress-wrap" class="hidden mt-3 w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="loading-progress-bar" class="h-full bg-indigo-600 transition-all duration-200" style="width:10%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Off-screen PDF Staging -->
+  <div id="pdf-staging" style="position:fixed; left:-9999px; top:0; width:794px; background:#fff; color:#000; z-index:-1;"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIG & COMPLETE TRI-LINGUAL I18N (si / en / ta)
+    // =========================================================================
+    const Config = {
+      STORAGE_KEY: 'techlanka_al_v5_state',
+      SEEN_KEY: 'techlanka_seen_v5',
+      LANG_KEY: 'techlanka_lang',
+      GEMINI_API_KEY: '',
+      GEMINI_URL() {
+        return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${this.GEMINI_API_KEY}`;
+      }
+    };
+
+    const I18N = {
+      si: {
+        credit: 'නිර්මාණය: Pramod Maduthisara - Uva Wellassa, Sri Lanka - BICT',
+        nav: { home: 'මුල් පිටුව', rooms: 'Rooms / Live', practice: 'පුහුණුව', exam: 'විභාග', flashcards: 'කාඩ්පත්', pdf: 'PDF පත්‍රිකා', tutor: 'AI ගුරුතුමා', profile: 'පැතිකඩ' },
+        heroWelcome: 'ආයුබෝවන්',
+        heroSub: '100% නොමිලේ A/L තාක්ෂණවේද ස්වයං-අධ්‍යයන සහ ගුරු/සිසු Live Race වේදිකාව.',
+        btnTeacherMode: '👨‍🏫 ගුරු (Sir/Madam) Live Race',
+        btnStudentJoin: '🔑 Room එකට Join වන්න',
+        btnPractice: 'පුහුණුව අරඹන්න',
+        daysLeft: 'දින ඉතිරියි',
+        scoreProgress: 'ලකුණු ප්‍රගතිය (Score Improvement)',
+        aPassReady: 'A-Pass සූදානම',
+        mySubjects: 'ඔබේ විෂයයන් 3',
+        roomTabs: { group: '👥 Group Battle', teacher: '👨‍🏫 Sir Live Race', join: '🔑 Quick Join' },
+        praise: ['නියමයි! 🎉', 'සුපිරි! ⚡', 'විශිෂ්ටයි! 🌟', 'A සාමාර්ථයට තව ළං වුණා! 🚀', 'හරියටම හරි! 💯'],
+        startQuiz: 'තරඟය අරඹන්න',
+        nextQ: 'ඊළඟ ප්‍රශ්නය →',
+        revealAns: 'පිළිතුර පෙන්වන්න',
+        endQuiz: 'අවසන් කරන්න',
+        top3: 'සජීවී Top 3 ශ්‍රේණිගත කිරීම',
+        leaderboard: 'සම්පූර්ණ අවසන් ලකුණු පුවරුව (1, 2, 3...)',
+        downloadCsv: 'CSV බාගන්න',
+        printMarkSheet: 'PDF / Print ලකුණු පත්‍රය',
+        masterclass: 'Masterclass පැහැදිලි කිරීම',
+        yourAnswer: 'ඔබේ පිළිතුර',
+        correctAnswer: 'නිවැරදි පිළිතුර',
+        memoryTip: 'මතක තබා ගැනීමේ රහස',
+        realWorld: 'සැබෑ ලෝකයේ උදාහරණය',
+        teacherLoginTitle: 'ගුරු (Sir / Madam) ප්‍රවේශය',
+        teacherNamePh: 'උදා: කසුන් සර් / මැඩම්',
+        quizTitleLbl: 'Quiz නම (Title)',
+        quizTitlePh: 'උදා: Grade 13 SFT - විද්‍යුතය Revision',
+        questionCountLbl: 'MCQ ගණන',
+        timePerQLbl: 'එක් ප්‍රශ්නයකට කාලය (තත්පර)',
+        createLiveRace: '🚀 Live Race Room එක සාදන්න',
+        addBots: '🤖 Demo සිසුන් (Bots) එක් කරන්න',
+        joinRoomBtn: 'Live Room එකට Join වන්න →',
+        roomCodePh: '6-අකුරු Code (උදා: TL842K)'
+      },
+      en: {
+        credit: 'Created by Pramod Maduthisara - Uva Wellassa, Sri Lanka - BICT',
+        nav: { home: 'Dashboard', rooms: 'Live Rooms', practice: 'Practice', exam: 'Exam Mode', flashcards: 'Flashcards', pdf: 'PDF Papers', tutor: 'AI Tutor', profile: 'Profile' },
+        heroWelcome: 'Welcome back',
+        heroSub: '100% Free G.C.E. A/L Technology Stream Self-Study & Live Classroom Race platform.',
+        btnTeacherMode: '👨‍🏫 Teacher Live Race',
+        btnStudentJoin: '🔑 Join Room',
+        btnPractice: 'Start Practice',
+        daysLeft: 'days left',
+        scoreProgress: 'Score Improvement Trend',
+        aPassReady: 'A-Pass Readiness',
+        mySubjects: 'Your 3 Subjects',
+        roomTabs: { group: '👥 Group Battle', teacher: '👨‍🏫 Teacher Live Race', join: '🔑 Quick Join' },
+        praise: ['Awesome! 🎉', 'Superb! ⚡', 'Brilliant! 🌟', 'Closer to an A-Pass! 🚀', 'Spot on! 💯'],
+        startQuiz: 'Start Live Quiz',
+        nextQ: 'Next Question →',
+        revealAns: 'Reveal Answer',
+        endQuiz: 'End Quiz Now',
+        top3: 'Live Top 3 Race Strip',
+        leaderboard: 'Full Ordered Leaderboard (1, 2, 3...)',
+        downloadCsv: 'Download CSV',
+        printMarkSheet: 'Print / PDF Mark Sheet',
+        masterclass: 'Masterclass Explanation',
+        yourAnswer: 'Your Answer',
+        correctAnswer: 'Correct Answer',
+        memoryTip: 'Memory Shortcut',
+        realWorld: 'Real-World Sri Lankan Example',
+        teacherLoginTitle: 'Teacher (Sir / Madam) Access',
+        teacherNamePh: 'e.g., Mr. Perera / Ms. Silva',
+        quizTitleLbl: 'Quiz Title',
+        quizTitlePh: 'e.g., Grade 13 SFT - Electricity Revision',
+        questionCountLbl: 'Number of MCQs',
+        timePerQLbl: 'Time per Question (sec)',
+        createLiveRace: '🚀 Create Live Race Room',
+        addBots: '🤖 Add Demo Students (Bots)',
+        joinRoomBtn: 'Join Live Room →',
+        roomCodePh: '6-Char Code (e.g., TL842K)'
+      },
+      ta: {
+        credit: 'உருவாக்கம்: Pramod Maduthisara - Uva Wellassa, Sri Lanka - BICT',
+        nav: { home: 'முகப்பு', rooms: 'Live அறைகள்', practice: 'பயிற்சி', exam: 'பரீட்சை', flashcards: 'அட்டைகள்', pdf: 'PDF வினாத்தாள்', tutor: 'AI ஆசிரியர்', profile: 'சுயவிவரம்' },
+        heroWelcome: 'வணக்கம்',
+        heroSub: '100% இலவச க.பொ.த. உயர்தர தொழில்நுட்பப் பிரிவு சுய-கற்றல் மற்றும் நேரடி வகுப்பறை தளம்.',
+        btnTeacherMode: '👨‍🏫 ஆசிரியர் Live Race',
+        btnStudentJoin: '🔑 அறையில் சேர',
+        btnPractice: 'பயிற்சியைத் தொடங்கு',
+        daysLeft: 'நாட்கள் உள்ளன',
+        scoreProgress: 'மதிப்பெண் முன்னேற்றம்',
+        aPassReady: 'A-Pass தயார்நிலை',
+        mySubjects: 'உங்கள் 3 பாடங்கள்',
+        roomTabs: { group: '👥 குழுப் போட்டி', teacher: '👨‍🏫 ஆசிரியர் Live Race', join: '🔑 விரைவாகச் சேர' },
+        praise: ['அருமை! 🎉', 'சிறப்பு! ⚡', 'மிக நன்று! 🌟', 'A சித்திக்கு நெருக்கமாக! 🚀', 'சரியான பதில்! 💯'],
+        startQuiz: 'போட்டியைத் தொடங்கு',
+        nextQ: 'அடுத்த வினா →',
+        revealAns: 'விடையைக் காட்டு',
+        endQuiz: 'முடிக்கவும்',
+        top3: 'நேரடி Top 3 தரவரிசை',
+        leaderboard: 'முழு இறுதித் தரவரிசைப் பட்டியல் (1, 2, 3...)',
+        downloadCsv: 'CSV பதிவிறக்கு',
+        printMarkSheet: 'PDF / Print மதிப்பெண் தாள்',
+        masterclass: 'விரிவான விளக்கம்',
+        yourAnswer: 'உங்கள் விடை',
+        correctAnswer: 'சரியான விடை',
+        memoryTip: 'நினைவூட்டல் குறிப்பு',
+        realWorld: 'இலங்கை நடைமுறை உதாரணம்',
+        teacherLoginTitle: 'ஆசிரியர் (Sir / Madam) உள்நுழைவு',
+        teacherNamePh: 'எ.கா: கசுன் ஆசிரியர்',
+        quizTitleLbl: 'வினாடி வினா தலைப்பு',
+        quizTitlePh: 'எ.கா: தரம் 13 SFT - மின்சாரம் மீள்பார்வை',
+        questionCountLbl: 'MCQ எண்ணிக்கை',
+        timePerQLbl: 'வினா ஒன்றுக்கான நேரம் (வினாடி)',
+        createLiveRace: '🚀 Live Race அறையை உருவாக்கு',
+        addBots: '🤖 மாதிரி மாணவர்களை (Bots) சேர்',
+        joinRoomBtn: 'நேரடி அறையில் சேர் →',
+        roomCodePh: '6-எழுத்து குறியீடு (எ.கா: TL842K)'
+      }
+    };
+
+    function t(path) {
+      const lang = App?.state?.lang || 'si';
+      const keys = path.split('.');
+      let cur = I18N[lang] || I18N.si;
+      for (const k of keys) cur = cur?.[k];
+      if (cur !== undefined) return cur;
+      let fb = I18N.en;
+      for (const k of keys) fb = fb?.[k];
+      return fb || path;
+    }
+
+    function loc(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      const lang = App?.state?.lang || 'si';
+      return obj[lang] || obj.si || obj.en || obj.ta || '';
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 2. AUDIO FX & MICRO-CELEBRATIONS
+    // =========================================================================
+    const AudioFX = {
+      ctx: null,
+      ensure() {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      },
+      playChime(isCombo = false) {
+        if (!App.state.soundEnabled) return;
+        try {
+          const ctx = this.ensure(), now = ctx.currentTime;
+          (isCombo ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99]).forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.075);
+            g.gain.setValueAtTime(0.14, now + i * 0.075);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.28);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.3);
+          });
+        } catch (e) {}
+      },
+      playWrong() {
+        if (!App.state.soundEnabled) return;
+        try {
+          const ctx = this.ensure(), now = ctx.currentTime;
+          [260, 200].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.11);
+            g.gain.setValueAtTime(0.11, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.24);
+          });
+        } catch (e) {}
+      },
+      playFanfare() {
+        if (!App.state.soundEnabled) return;
+        try {
+          const ctx = this.ensure(), now = ctx.currentTime;
+          [{ f: 523, t: 0, d: 0.14 }, { f: 523, t: 0.15, d: 0.14 }, { f: 659, t: 0.3, d: 0.16 }, { f: 784, t: 0.48, d: 0.22 }, { f: 1046, t: 0.72, d: 0.55 }].forEach(n => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(n.f, now + n.t);
+            g.gain.setValueAtTime(0.16, now + n.t); g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+            o.connect(g); g.connect(ctx.destination); o.start(now + n.t); o.stop(now + n.t + n.d + 0.02);
+          });
+        } catch (e) {}
+      }
+    };
+
+    const Celebration = {
+      burst(pts = 15, combo = 1, customText = '') {
+        AudioFX.playChime(combo >= 2);
+        if (typeof confetti === 'function') confetti({ particleCount: combo >= 3 ? 90 : 45, spread: 70, origin: { y: 0.62 } });
+        const praises = t('praise');
+        const txt = customText || praises[Math.floor(Math.random() * praises.length)];
+        const layer = document.getElementById('celebration-layer');
+        const el = document.createElement('div');
+        el.className = 'float-xp bg-gradient-to-r from-indigo-600 to-teal-500 text-white px-5 py-2 rounded-full shadow-2xl font-extrabold text-sm flex items-center gap-2 border-2 border-white/40';
+        el.innerHTML = `<span>${escapeHtml(txt)}</span> <span class="bg-white/20 px-2 py-0.5 rounded-full">+${pts}</span> ${combo >= 2 ? `<span class="bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full text-xs">🔥 x${combo}</span>` : ''}`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
+      },
+      fireworks() {
+        AudioFX.playFanfare();
+        if (typeof confetti !== 'function') return;
+        const end = Date.now() + 2600;
+        const iv = setInterval(() => {
+          if (Date.now() > end) { clearInterval(iv); return; }
+          confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0, y: 0.7 } });
+          confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.7 } });
+        }, 420);
+      },
+      reaction(emoji, sender = '') {
+        const layer = document.getElementById('reaction-layer');
+        if (!layer) return;
+        const el = document.createElement('div');
+        el.style.transform = `translateX(${(Math.random() - 0.5) * 200}px)`;
+        el.className = 'reaction-float mx-2 flex flex-col items-center';
+        el.innerHTML = `<span class="text-4xl drop-shadow-lg">${emoji}</span>${sender ? `<span class="text-[10px] font-bold bg-slate-900/75 text-white px-2 py-0.5 rounded-full">${escapeHtml(sender)}</span>` : ''}`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2250);
+      }
+    };
+
+    // =========================================================================
+    // 3. COMPLETE OFFICIAL NIE A/L SYLLABUS (ALL 5 SUBJECTS, TRI-LINGUAL)
+    // =========================================================================
+    const SyllabusData = {
+      SFT: {
+        id: 'SFT', code: '67', icon: 'atom', bgGradient: 'from-indigo-500 to-blue-600', barColor: 'bg-indigo-600',
+        name: { si: 'තාක්ෂණවේදය සඳහා විද්‍යාව (SFT)', en: 'Science for Technology (SFT)', ta: 'தொழில்நுட்பத்திற்கான விஞ்ஞானம் (SFT)' },
+        units: [
+          { title: { si: '1. භෞතික රාශි හා මිනුම්', en: '1. Physical Quantities & Measurements', ta: '1. பௌதிகக் கணியங்களும் அளவீடுகளும்' } },
+          { title: { si: '2. යාන්ත්‍ර විද්‍යාව', en: '2. Mechanics', ta: '2. பொறியியல் இயந்திரவியல்' } },
+          { title: { si: '3. තරංග හා ධ්වනිය', en: '3. Waves & Sound', ta: '3. அலைகளும் ஒலியும்' } },
+          { title: { si: '4. ප්‍රකාශ විද්‍යාව', en: '4. Optics', ta: '4. ஒளியியல்' } },
+          { title: { si: '5. තාප භෞතිකය', en: '5. Thermal Physics', ta: '5. வெப்பப் பௌதிகவியல்' } },
+          { title: { si: '6. විද්‍යුතය', en: '6. Electricity', ta: '6. மின்சாரம்' } },
+          { title: { si: '7. ඉලෙක්ට්‍රොනික විද්‍යාව', en: '7. Electronics', ta: '7. இலத்திரனியல்' } },
+          { title: { si: '8. රසායනික මූලධර්ම', en: '8. Chemical Principles', ta: '8. இரசாயனக் கோட்பாடுகள்' } },
+          { title: { si: '9. ජීව විද්‍යාත්මක පදනම', en: '9. Biological Basis', ta: '9. உயிரியல் அடிப்படை' } },
+          { title: { si: '10. මූලික ගණිතය', en: '10. Basic Mathematics', ta: '10. அடிப்படைக் கணிதம்' } },
+          { title: { si: '11. සංඛ්‍යානය', en: '11. Statistics', ta: '11. புள்ளியியல்' } },
+          { title: { si: '12. පරිගණක මූලධර්ම', en: '12. Computer Fundamentals', ta: '12. கணினி அடிப்படைகள்' } }
+        ]
+      },
+      ET: {
+        id: 'ET', code: '65', icon: 'wrench', bgGradient: 'from-amber-500 to-orange-600', barColor: 'bg-amber-500',
+        name: { si: 'ඉංජිනේරු තාක්ෂණවේදය (ET)', en: 'Engineering Technology (ET)', ta: 'பொறியியல் தொழில்நுட்பவியல் (ET)' },
+        units: [
+          { title: { si: '1. ඉංජිනේරු තාක්ෂණවේදයේ සංවර්ධනය', en: '1. Development of ET', ta: '1. ET வளர்ச்சி' } },
+          { title: { si: '2. තාක්ෂණික චිත්‍ර', en: '2. Engineering Drawing', ta: '2. பொறியியல் வரைதல்' } },
+          { title: { si: '3. ආරක්ෂාව සහ සෞඛ්‍යය', en: '3. Safety & Health', ta: '3. பாதுகாப்பு மற்றும் சுகாதாரம்' } },
+          { title: { si: '4. සිවිල් තාක්ෂණය හා ඉදිකිරීම්', en: '4. Civil Technology & Construction', ta: '4. சிவில் தொழில்நுட்பம்' } },
+          { title: { si: '5. යාන්ත්‍රික ජව සම්ප්‍රේෂණය', en: '5. Mechanical Power Transmission', ta: '5. இயந்திர சக்தி பரிமாற்றம்' } },
+          { title: { si: '6. මෝටර් රථ තාක්ෂණය', en: '6. Automobile Technology', ta: '6. மோட்டார் வாகனத் தொழில்நுட்பம்' } },
+          { title: { si: '7. විදුලි ජවය සහ ගෘහ රැහැන්', en: '7. Electrical Power & Wiring', ta: '7. மின் சக்தி மற்றும் வயரிங்' } },
+          { title: { si: '8. ද්‍රව්‍ය විද්‍යාව සහ CNC', en: '8. Materials & CNC', ta: '8. பொருட்கள் மற்றும் CNC' } },
+          { title: { si: '9. සම්මත මිනුම් උපකරණ', en: '9. Measuring Instruments', ta: '9. அளவீட்டுக் கருவிகள்' } },
+          { title: { si: '10. ඉංජිනේරු ප්‍රමිති (ISO/SLS)', en: '10. Standards (ISO/SLS)', ta: '10. தரநிலைகள் (ISO/SLS)' } },
+          { title: { si: '11. මෝටර් සහ පරිණාමක', en: '11. Motors & Transformers', ta: '11. மோட்டார்கள் மற்றும் மின்மாற்றிகள்' } },
+          { title: { si: '12. ඉලෙක්ට්‍රොනික තාක්ෂණය', en: '12. Electronic Technology', ta: '12. இலத்திரனியல் தொழில்நுட்பம்' } },
+          { title: { si: '13. තරල යන්ත්‍ර', en: '13. Fluid Machines', ta: '13. திரவ இயந்திரங்கள்' } },
+          { title: { si: '14. මැනුම් හා මට්ටම් ගැනීම', en: '14. Surveying & Levelling', ta: '14. நில அளவீடு' } },
+          { title: { si: '15. ජල සම්පාදනය', en: '15. Water Supply & Sanitation', ta: '15. நீர் விநியோகம்' } },
+          { title: { si: '16. ප්‍රමාණ බිල්පත් (BOQ)', en: '16. Bill of Quantities (BOQ)', ta: '16. BOQ மதிப்பீடு' } },
+          { title: { si: '17. ව්‍යාපාර සංවර්ධනය', en: '17. Entrepreneurship', ta: '17. தொழில்முனைவோர் திறன்' } }
+        ]
+      },
+      BST: {
+        id: 'BST', code: '66', icon: 'sprout', bgGradient: 'from-emerald-500 to-teal-600', barColor: 'bg-emerald-500',
+        name: { si: 'ජෛව පද්ධති තාක්ෂණවේදය (BST)', en: 'Biosystems Technology (BST)', ta: 'உயிர்முறைமைத் தொழில்நுட்பவியல் (BST)' },
+        units: [
+          { title: { si: '1. කාලගුණික තත්ත්ව', en: '1. Weather & Climate', ta: '1. வானிலையும் காலநிலையும்' } },
+          { title: { si: '2. පාංශු විද්‍යාව', en: '2. Soil Science', ta: '2. மண் விஞ்ஞானம்' } },
+          { title: { si: '3. බිම් මැනීම', en: '3. Land Surveying', ta: '3. நில அளவீடு' } },
+          { title: { si: '4. ජල ප්‍රභව', en: '4. Water Resources', ta: '4. நீர் வளங்கள்' } },
+          { title: { si: '5. ජලයේ ගුණාත්මක බව', en: '5. Water Quality', ta: '5. நீரின் தரம்' } },
+          { title: { si: '6. ශාක ප්‍රචාරණය', en: '6. Plant Propagation', ta: '6. தாவர இனப்பெருக்கம்' } },
+          { title: { si: '7. ජලජ ජීව සම්පත්', en: '7. Aquaculture', ta: '7. நீர்வாழ் உயிரின வளர்ப்பு' } },
+          { title: { si: '8. පශු සම්පත් නිෂ්පාදනය', en: '8. Livestock Production', ta: '8. கால்நடை வளர்ப்பு' } },
+          { title: { si: '9. ආහාර තාක්ෂණය', en: '9. Food Technology', ta: '9. உணவுத் தொழில்நுட்பம்' } },
+          { title: { si: '10. පසු අස්වනු තාක්ෂණය', en: '10. Post-Harvest Tech', ta: '10. அறுவடைக்குப் பிந்தைய தொழில்நுட்பம்' } },
+          { title: { si: '11. පාලිත පරිසර වගාව', en: '11. Protected Agriculture', ta: '11. பாதுகாக்கப்பட்ட விவசாயம்' } },
+          { title: { si: '12. කෘෂි යාන්ත්‍රීකරණය', en: '12. Agri Mechanization', ta: '12. விவசாய இயந்திரமயமாக்கல்' } },
+          { title: { si: '13. වනජ නිෂ්පාදන', en: '13. Forestry Products', ta: '13. வனப் பொருட்கள்' } },
+          { title: { si: '14. වැවිලි බෝග සැකසීම', en: '14. Plantation Crops', ta: '14. பெருந்தோட்டப் பயிர்கள்' } },
+          { title: { si: '15. ස්වයංක්‍රීයකරණය (Arduino)', en: '15. Automation (Arduino)', ta: '15. தன்னியக்கமாக்கல்' } },
+          { title: { si: '16. වෘත්තීය ආරක්ෂාව', en: '16. Occupational Safety', ta: '16. தொழில் பாதுகாப்பு' } },
+          { title: { si: '17. උද්‍යාන විද්‍යාව', en: '17. Horticulture', ta: '17. தோட்டக்கலை' } },
+          { title: { si: '18. පරිසර තාක්ෂණය', en: '18. Environmental Tech', ta: '18. சுற்றுச்சூழல் தொழில்நுட்பம்' } },
+          { title: { si: '19. ව්‍යාපාර සංවර්ධනය', en: '19. Agribusiness', ta: '19. விவசாய வணிகம்' } }
+        ]
+      },
+      ICT: {
+        id: 'ICT', code: '20', icon: 'cpu', bgGradient: 'from-cyan-500 to-blue-600', barColor: 'bg-cyan-500',
+        name: { si: 'තොරතුරු තාක්ෂණය (ICT)', en: 'Information & Comm. Tech (ICT)', ta: 'தகவல் தொடர்பாடல் தொழில்நுட்பம் (ICT)' },
+        units: [
+          { title: { si: '1. තොරතුරු සංකල්ප', en: '1. Concept of ICT', ta: '1. ICT கருத்துரு' } },
+          { title: { si: '2. පරිගණක පද්ධති', en: '2. Computer Systems', ta: '2. கணினி முறைமைகள்' } },
+          { title: { si: '3. සංඛ්‍යා පද්ධති', en: '3. Number Systems', ta: '3. எண் முறைமைகள்' } },
+          { title: { si: '4. තාර්කික ද්වාර', en: '4. Logic Gates', ta: '4. தருக்க வாயில்கள்' } },
+          { title: { si: '5. මෙහෙයුම් පද්ධති (OS)', en: '5. Operating Systems', ta: '5. இயங்கு தளங்கள்' } },
+          { title: { si: '6. ජාලකරණය', en: '6. Networking', ta: '6. வலையமைப்பு' } },
+          { title: { si: '7. පද්ධති විශ්ලේෂණය', en: '7. Systems Analysis', ta: '7. முறைமைப் பகுப்பாய்வு' } },
+          { title: { si: '8. දත්ත සමුදාය (SQL)', en: '8. Database (SQL)', ta: '8. தரவுத்தளம் (SQL)' } },
+          { title: { si: '9. ක්‍රමලේඛනය (Python)', en: '9. Programming (Python)', ta: '9. நிரலாக்கம் (Python)' } },
+          { title: { si: '10. වෙබ් සංවර්ධනය', en: '10. Web Development', ta: '10. இணைய அபிவிருத்தி' } },
+          { title: { si: '11. අන්තර්ජාලීය වස්තු (IoT)', en: '11. Internet of Things (IoT)', ta: '11. IoT' } },
+          { title: { si: '12. E-Commerce & ආරක්ෂාව', en: '12. E-Commerce & Security', ta: '12. மின்-வணிகம்' } },
+          { title: { si: '13. නව ප්‍රවණතා (AI)', en: '13. Emerging Trends (AI)', ta: '13. புதிய போக்குகள் (AI)' } }
+        ]
+      },
+      AGRI: {
+        id: 'AGRI', code: '08', icon: 'wheat', bgGradient: 'from-lime-500 to-green-600', barColor: 'bg-lime-600',
+        name: { si: 'කෘෂි විද්‍යාව (Agriculture)', en: 'Agricultural Science (AGRI)', ta: 'விவசாய விஞ்ஞானம் (AGRI)' },
+        units: [
+          { title: { si: '1. ශ්‍රී ලංකාවේ කෘෂිකර්මය', en: '1. Agriculture in Sri Lanka', ta: '1. இலங்கையில் விவசாயம்' } },
+          { title: { si: '2. කාලගුණය හා දේශගුණය', en: '2. Weather & Climate', ta: '2. வானிலையும் காலநிலையும்' } },
+          { title: { si: '3. පස හා ශාක පෝෂණය', en: '3. Soil & Plant Nutrition', ta: '3. மண்ணும் தாவர ஊட்டச்சத்தும்' } },
+          { title: { si: '4. වගා පද්ධති', en: '4. Cropping Systems', ta: '4. பயிர்ச் செய்கை முறைமைகள்' } },
+          { title: { si: '5. ජල කළමනාකරණය', en: '5. Water Management', ta: '5. நீர் முகாமைத்துவம்' } },
+          { title: { si: '6. බීජ හා ප්‍රචාරණය', en: '6. Seeds & Propagation', ta: '6. விதைகளும் இனப்பெருக்கமும்' } },
+          { title: { si: '7. බෝග කළමනාකරණය', en: '7. Crop Management', ta: '7. பயிர் முகாமைத்துவம்' } },
+          { title: { si: '8. ශාක අභිජනනය', en: '8. Plant Breeding', ta: '8. தாவர இனப்பெருக்கம்' } },
+          { title: { si: '9. පළිබෝධ පාලනය', en: '9. Pest Control (IPM)', ta: '9. பீடைக் கட்டுப்பாடு' } },
+          { title: { si: '10. පශු පාලනය', en: '10. Animal Husbandry', ta: '10. கால்நடை வளர்ப்பு' } },
+          { title: { si: '11. පසු අස්වනු තාක්ෂණය', en: '11. Post-Harvest Tech', ta: '11. அறுவடைக்குப் பிந்தைய தொழில்நுட்பம்' } },
+          { title: { si: '12. කෘෂි ආර්ථික විද්‍යාව', en: '12. Agri Economics', ta: '12. விவசாயப் பொருளியல்' } }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. INLINE SVG DIAGRAM ENGINE
+    // =========================================================================
+    const DiagramEngine = {
+      render(spec, isSolution = false, lightExport = false) {
+        if (!spec) return '';
+        const p = spec.params || {};
+        const stroke = lightExport ? '#1e293b' : 'currentColor';
+        const accent = isSolution ? '#10b981' : '#4f46e5';
+        const txt = lightExport ? '#0f172a' : 'currentColor';
+        if (spec.type === 'force_box') {
+          const m = p.m || 4, f = p.f || 20;
+          return `<svg viewBox="0 0 360 130" class="w-full max-w-[330px] mx-auto"><rect x="2" y="2" width="356" height="126" rx="12" fill="rgba(79,70,229,0.06)" stroke="${accent}" stroke-opacity="0.35"/><line x1="25" y1="95" x2="335" y2="95" stroke="${stroke}" stroke-width="3"/><rect x="115" y="45" width="90" height="50" rx="8" fill="${accent}" fill-opacity="0.2" stroke="${accent}" stroke-width="2.5"/><text x="160" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="${txt}">${m} kg</text><line x1="205" y1="70" x2="295" y2="70" stroke="#ef4444" stroke-width="3.5"/><polygon points="295,63 312,70 295,77" fill="#ef4444"/><text x="255" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">F=${f}N</text><text x="180" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isSolution ? '#059669' : txt}">${isSolution ? `a = ${f}/${m} = ${(f / m).toFixed(1)} m s⁻²` : 'a = ?'}</text></svg>`;
+        }
+        if (spec.type === 'parallel_circuit') {
+          const r1 = p.r1 || 6, r2 = p.r2 || 3, v = p.v || 12;
+          return `<svg viewBox="0 0 360 140" class="w-full max-w-[330px] mx-auto"><rect x="2" y="2" width="356" height="136" rx="12" fill="rgba(79,70,229,0.06)" stroke="${accent}" stroke-opacity="0.35"/><path d="M55 30 H295 M55 110 H295 M55 30 V110 M295 30 V110 M140 30 V110 M220 30 V110" fill="none" stroke="${stroke}" stroke-width="2.2"/><text x="18" y="75" font-size="12" font-weight="700" fill="${accent}">${v}V</text><rect x="128" y="50" width="24" height="40" rx="5" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/><text x="157" y="74" font-size="11" font-weight="700" fill="${txt}">R₁=${r1}Ω</text><rect x="208" y="50" width="24" height="40" rx="5" fill="#fff" stroke="${accent}" stroke-width="2.5"/><text x="237" y="74" font-size="11" font-weight="700" fill="${txt}">R₂=${r2}Ω</text></svg>`;
+        }
+        if (spec.type === 'logic_gate') {
+          const gate = p.gate || 'NAND', a = p.a ?? 1, b = p.b ?? 1;
+          const out = { AND: a & b, OR: a | b, NAND: (a & b) ? 0 : 1, NOR: (a | b) ? 0 : 1, XOR: a ^ b }[gate] ?? 0;
+          return `<svg viewBox="0 0 360 125" class="w-full max-w-[330px] mx-auto"><rect x="2" y="2" width="356" height="121" rx="12" fill="rgba(6,182,212,0.08)" stroke="#06b6d4" stroke-opacity="0.4"/><line x1="70" y1="45" x2="140" y2="45" stroke="${stroke}" stroke-width="2.5"/><line x1="70" y1="80" x2="140" y2="80" stroke="${stroke}" stroke-width="2.5"/><text x="42" y="49" font-size="12" font-weight="800" fill="#06b6d4">A=${a}</text><text x="42" y="84" font-size="12" font-weight="800" fill="#06b6d4">B=${b}</text><path d="M140 28 H185 A34 34 0 0 1 185 96 H140 Z" fill="#06b6d4" fill-opacity="0.2" stroke="#0891b2" stroke-width="2.5"/>${(gate === 'NAND' || gate === 'NOR') ? `<circle cx="226" cy="62" r="6" fill="#fff" stroke="#0891b2" stroke-width="2.5"/>` : ''}<line x1="${(gate === 'NAND' || gate === 'NOR') ? 232 : 219}" y1="62" x2="295" y2="62" stroke="${stroke}" stroke-width="2.5"/><text x="176" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="${txt}">${gate}</text><text x="310" y="67" font-size="13" font-weight="800" fill="${isSolution ? '#059669' : '#f59e0b'}">Y=${isSolution ? out : '?'}</text></svg>`;
+        }
+        return '';
+      }
+    };
+
+    // =========================================================================
+    // 5. TRI-LINGUAL ZERO-REPEAT QUESTION ENGINE (Bank + Parametric Generators)
+    // =========================================================================
+    const BASE_BANK = [
+      {
+        id: 'sft-01', subject: 'SFT',
+        question: { si: 'ස්කන්ධය 4 kg වන වස්තුවක් මත 20 N බලයක් ක්‍රියා කරයි. ත්වරණය කොපමණද?', en: 'A force of 20 N acts on a 4 kg mass. What is its acceleration?', ta: '4 kg திணிவுடைய பொருளின் மீது 20 N விசை செயற்படுகிறது. அதன் ஆர்முடுகல் யாது?' },
+        options: { si: ['2 m s⁻²', '4 m s⁻²', '5 m s⁻²', '16 m s⁻²'], en: ['2 m s⁻²', '4 m s⁻²', '5 m s⁻²', '16 m s⁻²'], ta: ['2 m s⁻²', '4 m s⁻²', '5 m s⁻²', '16 m s⁻²'] },
+        correctIndex: 2, formula: 'a = F / m',
+        explanation: { si: 'නිව්ටන්ගේ දෙවන නියමය: a = F/m = 20/4 = 5 m s⁻².', en: "Newton's 2nd law: a = F/m = 20/4 = 5 m s⁻².", ta: 'நியூட்டனின் 2ம் விதி: a = F/m = 20/4 = 5 m s⁻².' },
+        memoryTip: { si: 'F = ma → a = F / m', en: 'F = ma → a = F / m', ta: 'F = ma → a = F / m' },
+        realWorld: { si: 'මෝටර් රථයක එන්ජින් බලය වැඩි වන විට ත්වරණය වැඩි වේ.', en: 'Increasing engine thrust increases a car’s acceleration.', ta: 'மோட்டார் வாகனத்தின் விசை அதிகரிக்கும்போது ஆர்முடுகல் அதிகரிக்கும்.' },
+        diagram: { type: 'force_box', params: { m: 4, f: 20 } }
+      },
+      {
+        id: 'sft-02', subject: 'SFT',
+        question: { si: '6 Ω සහ 3 Ω ප්‍රතිරෝධක දෙකක් සමාන්තරගතව සම්බන්ධ කළ විට සමක ප්‍රතිරෝධය කීයද?', en: 'What is the equivalent resistance of 6 Ω and 3 Ω connected in parallel?', ta: '6 Ω மற்றும் 3 Ω தடைகள் சமாந்தரமாக இணைக்கப்படும்போது சமவலுத் தடை யாது?' },
+        options: { si: ['9 Ω', '4.5 Ω', '2 Ω', '1.5 Ω'], en: ['9 Ω', '4.5 Ω', '2 Ω', '1.5 Ω'], ta: ['9 Ω', '4.5 Ω', '2 Ω', '1.5 Ω'] },
+        correctIndex: 2, formula: 'R = (R₁ × R₂) / (R₁ + R₂)',
+        explanation: { si: '1/R = 1/6 + 1/3 = 3/6 = 1/2 ⇒ R = 2 Ω.', en: '1/R = 1/6 + 1/3 = 3/6 = 1/2 ⇒ R = 2 Ω.', ta: '1/R = 1/6 + 1/3 = 1/2 ⇒ R = 2 Ω.' },
+        memoryTip: { si: 'සමාන්තරගත R කුඩාම ප්‍රතිරෝධයට වඩා කුඩායි!', en: 'Parallel R is always less than the smallest resistor!', ta: 'சமாந்தரத் தடை மிகச்சிறிய தடையை விடக் குறைவு!' },
+        realWorld: { si: 'නිවෙස්වල විදුලි පහන් සමාන්තරගතව සවි කරයි.', en: 'Household bulbs are wired in parallel.', ta: 'வீட்டு மின் விளக்குகள் சமாந்தரமாக இணைக்கப்படுகின்றன.' },
+        diagram: { type: 'parallel_circuit', params: { r1: 6, r2: 3, v: 12 } }
+      },
+      {
+        id: 'et-01', subject: 'ET',
+        question: { si: 'Grade 20 කොන්ක්‍රීට් සඳහා සම්මත 1:2:4 අනුපාතයේ ද්‍රව්‍ය පිළිවෙළ කුමක්ද?', en: 'In the standard 1:2:4 Grade 20 concrete mix, what is the material order?', ta: 'Grade 20 கொங்கிறீட்டின் 1:2:4 விகிதத்தில் பொருட்களின் ஒழுங்கு யாது?' },
+        options: { si: ['වැලි:සිමෙන්ති:මෙටල්', 'සිමෙන්ති:වැලි:මෙටල්', 'සිමෙන්ති:මෙටල්:වැලි', 'මෙටල්:වැලි:සිමෙන්ති'], en: ['Sand:Cement:Metal', 'Cement:Sand:Metal', 'Cement:Metal:Sand', 'Metal:Sand:Cement'], ta: ['மணல்:சீமெந்து:கல்', 'சீமெந்து:மணல்:கல்', 'சீமெந்து:கல்:மணல்', 'கல்:மணல்:சீமெந்து'] },
+        correctIndex: 1, formula: 'Cement : Sand : Coarse Aggregate',
+        explanation: { si: 'සිමෙන්ති 1 : වැලි 2 : කළු ගල් (Metal) 4.', en: '1 part Cement : 2 parts Sand : 4 parts Metal (coarse aggregate).', ta: '1 சீமெந்து : 2 மணல் : 4 சல்லிக்கல்.' },
+        memoryTip: { si: 'කුඩා අංශු සිට විශාල අංශු දක්වා (C:S:M).', en: 'From finest to coarsest: Cement : Sand : Metal.', ta: 'சிறியது முதல் பெரியது வரை: சீமெந்து : மணல் : கல்.' },
+        realWorld: { si: 'ශ්‍රී ලංකාවේ නිවාස ස්ලැබ් දැමීමට 1:2:4 බහුලව යොදා ගනී.', en: 'Commonly used for residential roof slabs in Sri Lanka.', ta: 'இலங்கையில் வீட்டுக் கூரைத் தளங்களுக்குப் பயன்படுகிறது.' }
+      },
+      {
+        id: 'ict-01', subject: 'ICT',
+        question: { si: 'ආදාන A=1 සහ B=1 වන NAND ද්වාරයක ප්‍රතිදානය Y කීයද?', en: 'What is the output Y of a NAND gate when A=1 and B=1?', ta: 'A=1, B=1 ஆக இருக்கும்போது NAND வாயிலின் வெளியீடு Y யாது?' },
+        options: { si: ['0', '1', '2', 'Undefined'], en: ['0', '1', '2', 'Undefined'], ta: ['0', '1', '2', 'Undefined'] },
+        correctIndex: 0, formula: 'Y = NOT(A · B)',
+        explanation: { si: 'AND(1,1)=1 → NOT(1)=0.', en: 'AND(1,1)=1, then inverted by NOT gives 0.', ta: 'AND(1,1)=1 → NOT(1)=0.' },
+        memoryTip: { si: 'NAND ද්වාරය 0 වන්නේ සියලු ආදාන 1 වූ විට පමණි.', en: 'NAND outputs 0 ONLY when all inputs are 1.', ta: 'அனைத்து உள்ளீடுகளும் 1 ஆக இருக்கும்போது மட்டும் NAND=0.' },
+        realWorld: { si: 'NAND ද්වාරය Universal Gate එකකි.', en: 'NAND is a Universal Logic Gate used in flash memory.', ta: 'NAND ஒரு பொதுத் தருக்க வாயிலாகும்.' },
+        diagram: { type: 'logic_gate', params: { gate: 'NAND', a: 1, b: 1 } }
+      },
+      {
+        id: 'bst-01', subject: 'BST',
+        question: { si: 'පසේ ආම්ලිකතාවය (pH) අඩු වී ඇති විට එය නිවැරදි කිරීමට බහුලව යොදන්නේ කුමක්ද?', en: 'What is commonly applied to raise the pH of acidic soil?', ta: 'அமிலத் தன்மையான மண்ணின் pH ஐ உயர்த்தப் பொதுவாக இடப்படுவது எது?' },
+        options: { si: ['යූරියා (Urea)', 'ඩොලමයිට් (Dolomite)', 'TSP', 'MOP'], en: ['Urea', 'Dolomite (Lime)', 'TSP', 'MOP'], ta: ['யூரியா', 'டொலமைட் (சுண்ணாம்பு)', 'TSP', 'MOP'] },
+        correctIndex: 1, formula: 'CaMg(CO₃)₂',
+        explanation: { si: 'ඩොලමයිට් භාෂ්මික නිසා ආම්ලික පස උදාසීන කරයි.', en: 'Dolomite neutralizes soil acidity and supplies Ca & Mg.', ta: 'டொலமைட் அமிலத் தன்மையை நடுநிலையாக்கும்.' },
+        memoryTip: { si: 'ආම්ලික පසට → ඩොලමයිට් (Dolomite)!', en: 'Acidic Soil → Add Dolomite!', ta: 'அமில மண் → டொலமைட்!' },
+        realWorld: { si: 'තෙත් කලාපයේ තේ වගාවේදී ඩොලමයිට් බහුලව භාවිතා කරයි.', en: 'Widely used in Sri Lankan tea estates in the wet zone.', ta: 'இலங்கையின் தேயிலைத் தோட்டங்களில் பரவலாகப் பயன்படுகிறது.' }
+      },
+      {
+        id: 'agri-01', subject: 'AGRI',
+        question: { si: 'බීජ 200 කින් බීජ 170 ක් ප්‍රරෝහණය වූයේ නම් ප්‍රරෝහණ ප්‍රතිශතය කීයද?', en: 'If 170 out of 200 seeds germinate, what is the germination percentage?', ta: '200 விதைகளில் 170 விதைகள் முளைத்தால் முளைதிறன் வீதம் யாது?' },
+        options: { si: ['75%', '80%', '85%', '90%'], en: ['75%', '80%', '85%', '90%'], ta: ['75%', '80%', '85%', '90%'] },
+        correctIndex: 2, formula: '(Germinated / Total) × 100%',
+        explanation: { si: '(170 / 200) × 100% = 85%.', en: '(170 / 200) × 100% = 85%.', ta: '(170 / 200) × 100% = 85%.' },
+        memoryTip: { si: 'මුළු බීජ 200 නිසා 170 / 2 = 85%', en: 'Since total is 200, simply divide 170 by 2 = 85%.', ta: 'மொத்தம் 200 என்பதால் 170 / 2 = 85%.' },
+        realWorld: { si: 'වී වගාවේදී සහතික කළ බීජ සඳහා 85%+ ප්‍රරෝහණයක් අවශ්‍යයි.', en: 'Certified paddy seeds in Sri Lanka require at least 85% germination.', ta: 'இலங்கையில் சான்றளிக்கப்பட்ட நெல் விதைகளுக்கு 85%+ தேவை.' }
+      }
+    ];
+
+    const QuestionEngine = {
+      generateParametric(subject) {
+        const sub = subject === 'MIXED' ? ['SFT', 'ET', 'BST', 'ICT', 'AGRI'][Math.floor(Math.random() * 5)] : subject;
+        const r = Math.random();
+        if (sub === 'SFT') {
+          const m = [2, 4, 5, 8, 10][Math.floor(Math.random() * 5)];
+          const a = [2, 3, 4, 5, 6][Math.floor(Math.random() * 5)];
+          const f = m * a;
+          return {
+            id: `gen-sft-${m}-${a}-${Math.floor(r * 999)}`, subject: 'SFT',
+            question: { si: `ස්කන්ධය ${m} kg වන වස්තුවක් මත ${f} N බලයක් යෙදුවහොත් ත්වරණය කීයද?`, en: `A ${f} N force acts on a ${m} kg mass. Find its acceleration.`, ta: `${m} kg திணிவுடைய பொருளில் ${f} N விசை செயற்பட்டால் ஆர்முடுகல் யாது?` },
+            options: {
+              si: [`${a} m s⁻²`, `${a + 2} m s⁻²`, `${Math.max(1, a - 1)} m s⁻²`, `${a * 2} m s⁻²`],
+              en: [`${a} m s⁻²`, `${a + 2} m s⁻²`, `${Math.max(1, a - 1)} m s⁻²`, `${a * 2} m s⁻²`],
+              ta: [`${a} m s⁻²`, `${a + 2} m s⁻²`, `${Math.max(1, a - 1)} m s⁻²`, `${a * 2} m s⁻²`]
+            },
+            correctIndex: 0, formula: 'a = F / m',
+            explanation: { si: `a = ${f} / ${m} = ${a} m s⁻².`, en: `a = ${f} / ${m} = ${a} m s⁻².`, ta: `a = ${f} / ${m} = ${a} m s⁻².` },
+            memoryTip: { si: 'F = ma', en: 'F = ma', ta: 'F = ma' },
+            realWorld: { si: 'රථවාහන චලිතය ගණනය කිරීමට යොදා ගනී.', en: 'Used to analyze vehicle motion.', ta: 'வாகன இயக்கத்தைக் கணக்கிடப் பயன்படும்.' },
+            diagram: { type: 'force_box', params: { m, f } }
+          };
+        }
+        if (sub === 'ICT') {
+          const n = 10 + Math.floor(Math.random() * 40);
+          const bin = n.toString(2);
+          return {
+            id: `gen-ict-bin-${n}`, subject: 'ICT',
+            question: { si: `දශමය ${n}₁₀ සංඛ්‍යාවේ ද්වීමය (Binary) අගය කුමක්ද?`, en: `What is the binary equivalent of decimal ${n}₁₀?`, ta: `${n}₁₀ என்ற தசம எண்ணின் இரும (Binary) பெறுமதி யாது?` },
+            options: { si: [bin, (n + 1).toString(2), (n - 1).toString(2), (n + 2).toString(2)], en: [bin, (n + 1).toString(2), (n - 1).toString(2), (n + 2).toString(2)], ta: [bin, (n + 1).toString(2), (n - 1).toString(2), (n + 2).toString(2)] },
+            correctIndex: 0, formula: 'Repeated division by 2',
+            explanation: { si: `${n}₁₀ = ${bin}₂`, en: `${n}₁₀ = ${bin}₂`, ta: `${n}₁₀ = ${bin}₂` },
+            memoryTip: { si: '2න් බෙදා ඉතිරි අගයන් යට සිට උඩට ලියන්න.', en: 'Divide by 2 repeatedly and read remainders bottom-up.', ta: '2 ஆல் வகுத்து மீதிகளைக் கீழிருந்து மேலாக எழுதுக.' },
+            realWorld: { si: 'පරිගණක මතකයේ සියලු දත්ත 0 හා 1 ලෙස ගබඩා වේ.', en: 'All computer memory stores data in binary 0s and 1s.', ta: 'கணினி நினைவகம் 0, 1 எனத் தரவுகளைச் சேமிக்கும்.' }
+          };
+        }
+        return BASE_BANK[Math.floor(Math.random() * BASE_BANK.length)];
+      },
+
+      getSet(subject = 'MIXED', count = 10) {
+        const pool = subject === 'MIXED' ? [...BASE_BANK] : BASE_BANK.filter(q => q.subject === subject);
+        const out = [];
+        const usedIds = new Set();
+        for (const q of pool) {
+          if (out.length >= count) break;
+          out.push(this.shuffleOptions(q));
+          usedIds.add(q.id);
+        }
+        while (out.length < count) {
+          const gen = this.generateParametric(subject);
+          out.push(this.shuffleOptions(gen));
+        }
+        return out;
+      },
+
+      shuffleOptions(q) {
+        const idxs = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+        const newOpts = {};
+        for (const l of ['si', 'en', 'ta']) {
+          const arr = q.options[l] || q.options.si || q.options.en;
+          newOpts[l] = idxs.map(i => arr[i]);
+        }
+        return { ...q, options: newOpts, correctIndex: idxs.indexOf(q.correctIndex) };
+      }
+    };
+
+    // =========================================================================
+    // 6. REAL-TIME TRANSPORT (BroadcastChannel + localStorage Instant Sync)
+    // =========================================================================
+    const SyncBus = {
+      ch: null,
+      listeners: [],
+      init() {
+        try {
+          if ('BroadcastChannel' in window) {
+            this.ch = new BroadcastChannel('techlanka_live_rooms_v5');
+            this.ch.onmessage = (ev) => this.listeners.forEach(fn => fn(ev.data));
+          }
+        } catch (e) {}
+        window.addEventListener('storage', (ev) => {
+          if (ev.key && ev.key.startsWith('tl_room_')) {
+            try { this.listeners.forEach(fn => fn({ type: 'ROOM_UPDATED', room: JSON.parse(ev.newValue) })); } catch (e) {}
+          }
+        });
+      },
+      on(fn) { this.listeners.push(fn); },
+      saveRoom(room) {
+        try {
+          localStorage.setItem('tl_room_' + room.code, JSON.stringify(room));
+          if (this.ch) this.ch.postMessage({ type: 'ROOM_UPDATED', room });
+        } catch (e) {}
+      },
+      getRoom(code) {
+        try { const raw = localStorage.getItem('tl_room_' + String(code).toUpperCase()); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+      },
+      emitReaction(code, emoji, sender) {
+        if (this.ch) this.ch.postMessage({ type: 'REACTION', code, emoji, sender });
+      }
+    };
+
+    // =========================================================================
+    // 7. MAIN APP CONTROLLER (Dashboard, Teacher Live Race, Group Battle, etc.)
+    // =========================================================================
+    const App = {
+      currentView: 'home',
+      activeRoomTab: 'teacher',
+      chartInstance: null,
+      pomoTimer: null,
+      pomoSec: 1500,
+      pomoRunning: false,
+      activeRoom: null,
+      roomTimerIv: null,
+      qStartTime: 0,
+      practiceState: { q: null, answered: false, picked: null, subject: 'SFT', combo: 0 },
+      teacherProfile: { name: '', school: '', pin: '', loggedIn: false },
+
+      state: {
+        lang: 'si',
+        theme: 'light',
+        soundEnabled: true,
+        onboarded: false,
+        profile: { name: 'ශිෂ්‍යයා', targetYear: 2026, avatar: '🧑‍💻', mainSubject: 'ET', thirdSubject: 'ICT' },
+        xp: 120,
+        streak: 3,
+        scoreHistory: [{ label: 'Start', score: 52 }, { label: 'Quiz 1', score: 65 }, { label: 'Quiz 2', score: 74 }],
+        mistakes: [],
+        roomHistory: [],
+        customMcqs: []
+      },
+
+      init() {
+        this.loadState();
+        SyncBus.init();
+        SyncBus.on((msg) => {
+          if (msg.type === 'REACTION' && this.activeRoom && msg.code === this.activeRoom.code) {
+            Celebration.reaction(msg.emoji, msg.sender);
+          }
+          if (msg.type === 'ROOM_UPDATED' && this.activeRoom && msg.room && msg.room.code === this.activeRoom.code) {
+            this.activeRoom = msg.room;
+            if (this.currentView === 'rooms') this.renderRooms(document.getElementById('app-content'));
+          }
+        });
+        this.applyTheme();
+        this.updateLangUI();
+        this.renderNav();
+        // Auto-detect ?room=CODE from shared link or QR code
+        const urlRoom = new URLSearchParams(window.location.search).get('room');
+        if (urlRoom) {
+          this.activeRoomTab = 'join';
+          this.state.onboarded = true;
+          this.navigate('rooms');
+          setTimeout(() => {
+            const inp = document.getElementById('quick-join-code');
+            if (inp) inp.value = urlRoom.toUpperCase();
+          }, 150);
+          return;
+        }
+        if (!this.state.onboarded) this.openOnboarding();
+        else this.navigate('home');
+      },
+
+      loadState() {
+        try {
+          const savedLang = localStorage.getItem(Config.LANG_KEY);
+          if (savedLang && I18N[savedLang]) this.state.lang = savedLang;
+          const raw = localStorage.getItem(Config.STORAGE_KEY);
+          if (raw) this.state = { ...this.state, ...JSON.parse(raw) };
+          const tr = localStorage.getItem('techlanka_teacher');
+          if (tr) this.teacherProfile = { ...this.teacherProfile, ...JSON.parse(tr) };
+        } catch (e) {}
+      },
+      saveState() {
+        try {
+          localStorage.setItem(Config.STORAGE_KEY, JSON.stringify(this.state));
+          localStorage.setItem(Config.LANG_KEY, this.state.lang);
+          document.getElementById('header-xp').textContent = `${this.state.xp} XP`;
+        } catch (e) {}
+      },
+
+      setLang(lang) {
+        if (!I18N[lang]) return;
+        this.state.lang = lang;
+        this.saveState();
+        this.updateLangUI();
+        this.renderNav();
+        if (!document.getElementById('onboarding-overlay').classList.contains('hidden')) {
+          this.openOnboarding();
+        } else {
+          this.navigate(this.currentView);
+        }
+      },
+
+      updateLangUI() {
+        document.documentElement.lang = this.state.lang;
+        document.getElementById('footer-credit-text').textContent = t('credit');
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === this.state.lang;
+          btn.className = `lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all ${active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
+        });
+      },
+
+      applyTheme() {
+        document.documentElement.classList.toggle('dark', this.state.theme === 'dark');
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.innerHTML = `<i data-lucide="${this.state.theme === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      },
+      toggleTheme() { this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark'; this.saveState(); this.applyTheme(); },
+      toggleSound() {
+        this.state.soundEnabled = !this.state.soundEnabled; this.saveState();
+        document.getElementById('sound-toggle-btn').innerHTML = `<i data-lucide="${this.state.soundEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      },
+
+      toast(msg, type = 'info') {
+        const c = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' };
+        el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in ${colors[type] || colors.info}`;
+        el.textContent = msg;
+        c.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      },
+
+      renderNav() {
+        const items = [
+          { id: 'home', icon: 'layout-dashboard', label: t('nav.home') },
+          { id: 'rooms', icon: 'radio', label: t('nav.rooms') },
+          { id: 'practice', icon: 'book-open', label: t('nav.practice') },
+          { id: 'exam', icon: 'clock', label: t('nav.exam') },
+          { id: 'flashcards', icon: 'layers', label: t('nav.flashcards') },
+          { id: 'pdf', icon: 'file-down', label: t('nav.pdf') },
+          { id: 'tutor', icon: 'bot', label: t('nav.tutor') },
+          { id: 'profile', icon: 'user', label: t('nav.profile') }
+        ];
+        document.getElementById('sidebar-nav').innerHTML = items.map(it => {
+          const act = this.currentView === it.id;
+          return `<button onclick="App.navigate('${it.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all ${act ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}"><i data-lucide="${it.icon}" class="w-4 h-4"></i><span class="truncate">${it.label}</span></button>`;
+        }).join('');
+        document.getElementById('mobile-nav').innerHTML = items.slice(0, 5).map(it => {
+          const act = this.currentView === it.id;
+          return `<button onclick="App.navigate('${it.id}')" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl ${act ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500'}"><i data-lucide="${it.icon}" class="w-5 h-5"></i><span class="text-[10px] font-bold">${it.label}</span></button>`;
+        }).join('');
+        document.getElementById('header-xp').textContent = `${this.state.xp} XP`;
+        document.getElementById('header-stream-pill').textContent = `SFT • ${this.state.profile.mainSubject} • ${this.state.profile.thirdSubject}`;
+        document.getElementById('header-teacher-badge').classList.toggle('hidden', !this.teacherProfile.loggedIn);
+        if (window.lucide) lucide.createIcons();
+      },
+
+      navigate(view) {
+        this.currentView = view;
+        this.renderNav();
+        const main = document.getElementById('app-content');
+        main.innerHTML = '';
+        if (view === 'home') this.renderHome(main);
+        else if (view === 'rooms') this.renderRooms(main);
+        else if (view === 'practice') this.renderPractice(main);
+        else if (view === 'exam') this.renderExam(main);
+        else if (view === 'flashcards') this.renderFlashcards(main);
+        else if (view === 'pdf') this.renderPdf(main);
+        else if (view === 'tutor') this.renderTutor(main);
+        else if (view === 'profile') this.renderProfile(main);
+        if (window.lucide) lucide.createIcons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // --- ONBOARDING ---
+      openOnboarding() {
+        const ov = document.getElementById('onboarding-overlay');
+        ov.classList.remove('hidden');
+        document.getElementById('onboarding-card').innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2 font-extrabold text-indigo-600"><i data-lucide="graduation-cap" class="w-6 h-6"></i> TechLanka A/L</div>
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
+              <button onclick="App.setLang('si')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${this.state.lang==='si'?'bg-indigo-600 text-white':''}">සිං</button>
+              <button onclick="App.setLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${this.state.lang==='en'?'bg-indigo-600 text-white':''}">EN</button>
+              <button onclick="App.setLang('ta')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${this.state.lang==='ta'?'bg-indigo-600 text-white':''}">தமிழ்</button>
+            </div>
+          </div>
+          <h2 class="text-2xl font-extrabold mb-1">${t('heroWelcome')}! 👋</h2>
+          <p class="text-xs text-slate-500 mb-5">${t('heroSub')}</p>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="ob-name" value="${escapeHtml(this.state.profile.name)}" placeholder="Your Name" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              <select id="ob-year" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                <option value="2026">A/L 2026</option><option value="2027">A/L 2027</option><option value="2028">A/L 2028</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <select id="ob-main" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                <option value="ET">Main: ET</option><option value="BST">Main: BST</option>
+              </select>
+              <select id="ob-third" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                <option value="ICT">3rd: ICT</option><option value="AGRI">3rd: AGRI</option>
+              </select>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <button onclick="App.finishOnboarding(false)" class="flex-1 py-3 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-lg">🚀 Start Learning (Free)</button>
+              <button onclick="App.finishOnboarding(true)" class="py-3 px-4 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm">${t('btnTeacherMode')}</button>
+            </div>
+            <div class="text-center text-[11px] font-bold text-slate-400 pt-2">${t('credit')}</div>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+      },
+
+      finishOnboarding(asTeacher = false) {
+        this.state.profile.name = document.getElementById('ob-name')?.value.trim() || 'Student';
+        this.state.profile.targetYear = Number(document.getElementById('ob-year')?.value) || 2026;
+        this.state.profile.mainSubject = document.getElementById('ob-main')?.value || 'ET';
+        this.state.profile.thirdSubject = document.getElementById('ob-third')?.value || 'ICT';
+        this.state.onboarded = true;
+        this.saveState();
+        document.getElementById('onboarding-overlay').classList.add('hidden');
+        Celebration.burst(50, 2, 'Welcome! 🎉');
+        if (asTeacher) { this.activeRoomTab = 'teacher'; this.navigate('rooms'); }
+        else this.navigate('home');
+      },
+
+      // --- DASHBOARD HOME ---
+      renderHome(el) {
+        const days = Math.max(0, Math.ceil((new Date(`${this.state.profile.targetYear}-11-10`) - new Date()) / 86400000));
+        const subs = ['SFT', this.state.profile.mainSubject, this.state.profile.thirdSubject];
+        el.innerHTML = `
+          <div class="space-y-6 fade-in">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-600 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <div class="relative z-10 flex flex-col md:flex-row justify-between gap-5">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">🔥 ${this.state.streak} Day Streak • 100% Free</div>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold">${t('heroWelcome')}, ${escapeHtml(this.state.profile.name)}! ${this.state.profile.avatar}</h1>
+                  <p class="text-indigo-100 text-sm mt-1.5 max-w-xl">${t('heroSub')}</p>
+                  <div class="flex flex-wrap gap-2.5 mt-5">
+                    <button onclick="App.activeRoomTab='teacher'; App.navigate('rooms');" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm shadow-lg">${t('btnTeacherMode')}</button>
+                    <button onclick="App.activeRoomTab='join'; App.navigate('rooms');" class="px-5 py-2.5 rounded-2xl bg-white text-indigo-700 font-extrabold text-sm shadow">${t('btnStudentJoin')}</button>
+                    <button onclick="App.navigate('practice')" class="px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25">${t('btnPractice')}</button>
+                  </div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center min-w-[140px] self-start">
+                  <div class="text-xs font-bold text-indigo-100">A/L ${this.state.profile.targetYear}</div>
+                  <div class="text-4xl font-extrabold my-1">${days}</div>
+                  <div class="text-xs font-semibold">${t('daysLeft')}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm">
+                <h3 class="font-extrabold text-sm mb-3">${t('scoreProgress')}</h3>
+                <div class="h-56"><canvas id="score-chart"></canvas></div>
+              </div>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col items-center justify-center text-center">
+                <h3 class="font-extrabold text-sm mb-3">${t('aPassReady')}</h3>
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="10" fill="none" class="text-slate-200 dark:text-slate-800" />
+                    <circle cx="60" cy="60" r="50" stroke="#10b981" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="78" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <div class="text-3xl font-extrabold text-emerald-600">75%</div>
+                    <div class="text-[10px] font-bold text-slate-400">READY</div>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs font-bold text-slate-500">Keep practicing daily!</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-base mb-3">${t('mySubjects')}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${subs.map(sid => {
+                  const s = SyllabusData[sid];
+                  return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-white bg-gradient-to-r ${s.bgGradient}">${sid}</span>
+                      <div class="font-extrabold text-sm mt-2">${loc(s.name)}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">${s.units.length} official NIE units</div>
+                    </div>
+                    <button onclick="App.practiceState.subject='${sid}'; App.navigate('practice')" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-bold text-xs transition-all">${t('btnPractice')} →</button>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        setTimeout(() => {
+          const ctx = document.getElementById('score-chart');
+          if (!ctx || typeof Chart === 'undefined') return;
+          if (this.chartInstance) this.chartInstance.destroy();
+          this.chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: this.state.scoreHistory.map(h => h.label),
+              datasets: [{ label: 'Accuracy %', data: this.state.scoreHistory.map(h => h.score), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.12)', fill: true, tension: 0.35, borderWidth: 3 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } }, plugins: { legend: { display: false } } }
+          });
+        }, 60);
+      },
+
+      // --- ROOMS HUB: TEACHER LIVE RACE, STUDENT JOIN, GROUP BATTLE ---
+      renderRooms(el) {
+        if (this.activeRoom) {
+          this.renderActiveRaceRoom(el);
+          return;
+        }
+        el.innerHTML = `
+          <div class="space-y-5 fade-in">
+            <div class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <button onclick="App.activeRoomTab='teacher'; App.renderRooms(document.getElementById('app-content'))" class="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${this.activeRoomTab==='teacher'?'bg-emerald-600 text-white shadow':'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t('roomTabs.teacher')}</button>
+              <button onclick="App.activeRoomTab='join'; App.renderRooms(document.getElementById('app-content'))" class="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${this.activeRoomTab==='join'?'bg-indigo-600 text-white shadow':'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t('roomTabs.join')}</button>
+              <button onclick="App.activeRoomTab='group'; App.renderRooms(document.getElementById('app-content'))" class="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${this.activeRoomTab==='group'?'bg-amber-500 text-white shadow':'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t('roomTabs.group')}</button>
+            </div>
+            <div id="rooms-tab-body"></div>
+          </div>`;
+        const body = document.getElementById('rooms-tab-body');
+        if (this.activeRoomTab === 'teacher') this.renderTeacherSetup(body);
+        else if (this.activeRoomTab === 'join') this.renderQuickJoin(body);
+        else this.renderGroupCreate(body);
+        if (window.lucide) lucide.createIcons();
+      },
+
+      renderTeacherSetup(body) {
+        if (!this.teacherProfile.loggedIn) {
+          body.innerHTML = `
+            <div class="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-2xl">👨‍🏫</div>
+              <h2 class="text-xl font-extrabold">${t('teacherLoginTitle')}</h2>
+              <input id="tr-name" value="${escapeHtml(this.teacherProfile.name)}" placeholder="${t('teacherNamePh')}" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              <input id="tr-school" value="${escapeHtml(this.teacherProfile.school)}" placeholder="School / Class (Optional)" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              <button onclick="App.teacherLogin()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg">Enter Teacher Mode →</button>
+            </div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <h2 class="text-lg font-extrabold">👨‍🏫 ${escapeHtml(this.teacherProfile.name)} — Create Live Race</h2>
+                <p class="text-xs text-slate-500">Speed + Accuracy scoring • Live 1st, 2nd, 3rd race visible to everyone!</p>
+              </div>
+              <button onclick="App.teacherLogout()" class="text-xs font-bold text-rose-500 hover:underline">Exit Teacher Mode</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-500 block mb-1">${t('quizTitleLbl')}</label>
+                <input id="tr-quiz-title" placeholder="${t('quizTitlePh')}" value="Grade 13 Tech Live Quiz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 block mb-1">Subject</label>
+                <select id="tr-subject" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                  <option value="MIXED">Mixed Tech Stream</option>
+                  <option value="SFT">SFT</option><option value="ET">ET</option><option value="BST">BST</option><option value="ICT">ICT</option><option value="AGRI">AGRI</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 block mb-1">${t('questionCountLbl')}</label>
+                <input id="tr-qcount" type="number" min="3" max="50" value="10" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${[5, 10, 15, 20, 25, 30].map(n => `<button onclick="document.getElementById('tr-qcount').value=${n}" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold hover:bg-emerald-600 hover:text-white">${n}</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 block mb-1">${t('timePerQLbl')}</label>
+                <select id="tr-time" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                  <option value="15">15s</option><option value="20" selected>20s</option><option value="30">30s</option><option value="45">45s</option><option value="60">60s</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="App.createRoom('teacher')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-xl hover:opacity-95">${t('createLiveRace')}</button>
+          </div>`;
+      },
+
+      teacherLogin() {
+        const name = document.getElementById('tr-name')?.value.trim() || 'Sir / Madam';
+        this.teacherProfile = { name, school: document.getElementById('tr-school')?.value.trim() || '', loggedIn: true };
+        localStorage.setItem('techlanka_teacher', JSON.stringify(this.teacherProfile));
+        this.renderNav();
+        this.renderRooms(document.getElementById('app-content'));
+      },
+      teacherLogout() {
+        this.teacherProfile.loggedIn = false;
+        localStorage.setItem('techlanka_teacher', JSON.stringify(this.teacherProfile));
+        this.renderNav();
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      renderQuickJoin(body) {
+        body.innerHTML = `
+          <div class="max-w-md mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 class="text-xl font-extrabold text-center">🔑 ${t('roomTabs.join')}</h2>
+            <input id="quick-join-code" maxlength="6" placeholder="${t('roomCodePh')}" class="w-full px-4 py-3.5 rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 bg-slate-50 dark:bg-slate-800 text-center text-2xl font-mono font-extrabold uppercase tracking-widest" />
+            <input id="quick-join-name" value="${escapeHtml(this.state.profile.name)}" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+            <button onclick="App.joinRoomByCode()" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-lg">${t('joinRoomBtn')}</button>
+          </div>`;
+      },
+
+      renderGroupCreate(body) {
+        body.innerHTML = `
+          <div class="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold">👥 Group Study Battle Room</h2>
+            <select id="grp-subject" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+              <option value="MIXED">Mixed Tech Stream</option><option value="SFT">SFT</option><option value="ET">ET</option><option value="BST">BST</option><option value="ICT">ICT</option><option value="AGRI">AGRI</option>
+            </select>
+            <button onclick="App.createRoom('group')" class="w-full py-3.5 rounded-2xl bg-amber-500 text-white font-extrabold text-sm shadow-lg">Create Group Battle Room →</button>
+          </div>`;
+      },
+
+      createRoom(kind = 'teacher') {
+        const code = 'TL' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        const subject = document.getElementById(kind === 'teacher' ? 'tr-subject' : 'grp-subject')?.value || 'MIXED';
+        const qCount = Number(document.getElementById('tr-qcount')?.value) || 8;
+        const timeLimit = Number(document.getElementById('tr-time')?.value) || 20;
+        const title = document.getElementById('tr-quiz-title')?.value.trim() || 'Live Classroom Quiz';
+        const questions = QuestionEngine.getSet(subject, qCount);
+        const room = {
+          code, kind, title, subject, timeLimit, status: 'lobby', qIndex: 0, questions,
+          timeLeft: timeLimit, hostIsTeacher: kind === 'teacher',
+          participants: kind === 'teacher' ? [] : [{ id: 'me', name: this.state.profile.name, avatar: this.state.profile.avatar, score: 0, correct: 0, streak: 0, totalTime: 0, lastSpeed: null, lastStatus: null, answeredQ: -1 }]
+        };
+        this.activeRoom = room;
+        this.activeRoom._myRole = kind === 'teacher' ? 'teacher' : 'student';
+        this.activeRoom._myId = 'me';
+        SyncBus.saveRoom(room);
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      joinRoomByCode() {
+        const code = (document.getElementById('quick-join-code')?.value || '').trim().toUpperCase();
+        const name = (document.getElementById('quick-join-name')?.value || this.state.profile.name).trim();
+        const room = SyncBus.getRoom(code);
+        if (!room) { this.toast('Room not found! Check the 6-character code.', 'error'); return; }
+        const pid = 'st_' + Math.random().toString(36).slice(2, 7);
+        room.participants.push({ id: pid, name, avatar: this.state.profile.avatar, score: 0, correct: 0, streak: 0, totalTime: 0, lastSpeed: null, lastStatus: null, answeredQ: -1 });
+        SyncBus.saveRoom(room);
+        this.activeRoom = room;
+        this.activeRoom._myRole = 'student';
+        this.activeRoom._myId = pid;
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      addBotsToRoom() {
+        if (!this.activeRoom) return;
+        const botNames = [['Kasun', '🦁'], ['Nethmi', '🦋'], ['Tharindu', '🚀'], ['Dilini', '🌟'], ['Kavinda', '⚡']];
+        botNames.forEach(([name, avatar], i) => {
+          const bid = 'bot_' + i + '_' + Math.floor(Math.random() * 999);
+          if (this.activeRoom.participants.some(p => p.name === name)) return;
+          this.activeRoom.participants.push({ id: bid, isBot: true, name, avatar, score: 0, correct: 0, streak: 0, totalTime: 0, lastSpeed: null, lastStatus: null, answeredQ: -1 });
+        });
+        SyncBus.saveRoom(this.activeRoom);
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      startRoomQuiz() {
+        if (!this.activeRoom) return;
+        this.activeRoom.status = 'playing';
+        this.activeRoom.qIndex = 0;
+        this.activeRoom.timeLeft = this.activeRoom.timeLimit;
+        this.qStartTime = Date.now();
+        SyncBus.saveRoom(this.activeRoom);
+        this.startRoomTimer();
+        this.scheduleBotAnswers();
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      startRoomTimer() {
+        if (this.roomTimerIv) clearInterval(this.roomTimerIv);
+        this.roomTimerIv = setInterval(() => {
+          if (!this.activeRoom || this.activeRoom.status !== 'playing') { clearInterval(this.roomTimerIv); return; }
+          this.activeRoom.timeLeft = Math.max(0, this.activeRoom.timeLeft - 1);
+          const tEl = document.getElementById('live-timer-val');
+          if (tEl) tEl.textContent = `${this.activeRoom.timeLeft}s`;
+          if (this.activeRoom.timeLeft === 0) this.nextRoomQuestion();
+        }, 1000);
+      },
+
+      scheduleBotAnswers() {
+        if (!this.activeRoom || this.activeRoom.status !== 'playing') return;
+        const qi = this.activeRoom.qIndex;
+        const q = this.activeRoom.questions[qi];
+        this.activeRoom.participants.filter(p => p.isBot).forEach(bot => {
+          const delay = 1400 + Math.random() * 5000;
+          setTimeout(() => {
+            if (!this.activeRoom || this.activeRoom.status !== 'playing' || this.activeRoom.qIndex !== qi) return;
+            const correct = Math.random() < 0.72;
+            const speedSec = Number((delay / 1000).toFixed(1));
+            this.recordAnswer(bot.id, correct ? q.correctIndex : (q.correctIndex + 1) % 4, speedSec);
+          }, delay);
+        });
+      },
+
+      recordAnswer(pid, pickedIdx, forcedSpeed = null) {
+        if (!this.activeRoom || this.activeRoom.status !== 'playing') return;
+        const p = this.activeRoom.participants.find(x => x.id === pid);
+        if (!p || p.answeredQ === this.activeRoom.qIndex) return;
+        const q = this.activeRoom.questions[this.activeRoom.qIndex];
+        const speedSec = forcedSpeed !== null ? forcedSpeed : Math.max(0.5, Number(((Date.now() - this.qStartTime) / 1000).toFixed(1)));
+        const isCorrect = pickedIdx === q.correctIndex;
+        p.answeredQ = this.activeRoom.qIndex;
+        p.lastSpeed = speedSec;
+        p.totalTime = Number((p.totalTime + speedSec).toFixed(1));
+        if (isCorrect) {
+          const speedBonus = Math.round(500 * Math.max(0, (this.activeRoom.timeLimit - speedSec) / this.activeRoom.timeLimit));
+          p.streak += 1;
+          p.correct += 1;
+          const streakBonus = Math.min(p.streak * 50, 250);
+          const pts = 500 + speedBonus + streakBonus;
+          p.score += pts;
+          p.lastStatus = 'ok';
+          if (pid === this.activeRoom._myId) Celebration.burst(pts, p.streak, `+${pts} pts • ${speedSec}s ⚡`);
+        } else {
+          p.streak = 0;
+          p.lastStatus = 'wrong';
+          if (pid === this.activeRoom._myId) AudioFX.playWrong();
+        }
+        SyncBus.saveRoom(this.activeRoom);
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      nextRoomQuestion() {
+        if (!this.activeRoom) return;
+        if (this.activeRoom.qIndex + 1 >= this.activeRoom.questions.length) {
+          this.activeRoom.status = 'finished';
+          if (this.roomTimerIv) clearInterval(this.roomTimerIv);
+          Celebration.fireworks();
+          SyncBus.saveRoom(this.activeRoom);
+          this.renderRooms(document.getElementById('app-content'));
+          return;
+        }
+        this.activeRoom.qIndex += 1;
+        this.activeRoom.timeLeft = this.activeRoom.timeLimit;
+        this.activeRoom.participants.forEach(p => { p.lastStatus = null; });
+        this.qStartTime = Date.now();
+        SyncBus.saveRoom(this.activeRoom);
+        this.scheduleBotAnswers();
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      sortedParticipants() {
+        return [...(this.activeRoom?.participants || [])].sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          if (b.correct !== a.correct) return b.correct - a.correct;
+          return (a.totalTime || 999) - (b.totalTime || 999);
+        });
+      },
+
+      renderActiveRaceRoom(el) {
+        const r = this.activeRoom;
+        const ranked = this.sortedParticipants();
+        const isHost = r._myRole === 'teacher';
+
+        if (r.status === 'lobby') {
+          const shareUrl = `${window.location.origin}${window.location.pathname}?room=${r.code}`;
+          el.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5 fade-in">
+              <div class="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">${escapeHtml(r.subject)} • ${r.questions.length} MCQs • ${r.timeLimit}s</span>
+                  <h2 class="text-xl font-extrabold mt-1">${escapeHtml(r.title)}</h2>
+                </div>
+                <button onclick="App.leaveRoom()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Leave</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-5">
+                <div class="text-center md:text-left space-y-3">
+                  <div class="text-xs font-bold text-slate-500 uppercase">Room Code</div>
+                  <div class="text-5xl font-mono font-extrabold tracking-widest text-indigo-600 dark:text-indigo-400">${r.code}</div>
+                  <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                    <button onclick="navigator.clipboard?.writeText('${r.code}'); App.toast('Code copied!','success')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Copy Code</button>
+                    <a target="_blank" href="https://wa.me/?text=${encodeURIComponent(`Join my TechLanka A/L Live Quiz! Code: ${r.code} | ${shareUrl}`)}" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">WhatsApp Share</a>
+                  </div>
+                </div>
+                <div class="flex justify-center"><div id="room-qr-box" class="bg-white p-3 rounded-2xl shadow-md"></div></div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-sm font-extrabold">Joined Students (${r.participants.length})</div>
+                  <button onclick="App.addBotsToRoom()" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold">${t('addBots')}</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${r.participants.length === 0 ? '<div class="text-xs text-slate-400">Waiting for students to join (or click Add Demo Students)...</div>' : r.participants.map(p => `<div class="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-bold">${p.avatar} ${escapeHtml(p.name)}</div>`).join('')}
+                </div>
+              </div>
+              <button onclick="App.startRoomQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-base shadow-xl">${t('startQuiz')} 🚀</button>
+            </div>`;
+          setTimeout(() => {
+            const qrEl = document.getElementById('room-qr-box');
+            if (qrEl && typeof QRCode !== 'undefined') new QRCode(qrEl, { text: shareUrl, width: 132, height: 132 });
+          }, 50);
+          return;
+        }
+
+        if (r.status === 'playing') {
+          const q = r.questions[r.qIndex];
+          const maxScore = Math.max(1000, ...ranked.map(p => p.score));
+          const me = r.participants.find(p => p.id === r._myId);
+          const myAnswered = me && me.answeredQ === r.qIndex;
+
+          el.innerHTML = `
+            <div class="space-y-4 fade-in">
+              <!-- LIVE TOP 3 STRIP -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-xs font-extrabold text-indigo-600">${t('top3')}</div>
+                  <div class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-mono font-extrabold text-xs" id="live-timer-val">${r.timeLeft}s</div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${[0, 1, 2].map(i => {
+                    const p = ranked[i];
+                    const medals = ['🥇 1st', '🥈 2nd', '🥉 3rd'];
+                    return `<div class="rounded-xl p-2 text-center ${i===0?'bg-amber-50 dark:bg-amber-950/40 border border-amber-300':'bg-slate-50 dark:bg-slate-800'}">
+                      <div class="text-[10px] font-extrabold">${medals[i]}</div>
+                      <div class="text-xs font-bold truncate mt-0.5">${p ? `${p.avatar} ${escapeHtml(p.name)}` : '—'}</div>
+                      <div class="text-[11px] font-mono font-extrabold text-indigo-600">${p ? p.score : 0} pts</div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- LIVE HORIZONTAL RACE LANES -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2">
+                ${ranked.map((p, idx) => {
+                  const pct = Math.min(100, Math.round((p.score / maxScore) * 100));
+                  return `<div class="space-y-0.5">
+                    <div class="flex justify-between text-[11px] font-bold">
+                      <span>#${idx + 1} ${p.avatar} ${escapeHtml(p.name)} ${p.lastStatus === 'ok' ? '✅' : p.lastStatus === 'wrong' ? '❌' : '⏳'}</span>
+                      <span>${p.score} pts • ${p.correct}/${r.qIndex + 1} ${p.lastSpeed ? `• ${p.lastSpeed}s` : ''}</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+
+              <!-- QUESTION CARD -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                  <span>Question ${r.qIndex + 1} / ${r.questions.length}</span>
+                  <span>${escapeHtml(q.subject)}</span>
+                </div>
+                <div class="text-base sm:text-lg font-extrabold">${loc(q.question)}</div>
+                ${q.diagram ? `<div class="svg-diagram-box py-2">${DiagramEngine.render(q.diagram, false)}</div>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${(q.options[this.state.lang] || q.options.si).map((opt, idx) => {
+                    const bg = ['bg-indigo-600', 'bg-emerald-600', 'bg-amber-500', 'bg-rose-500'][idx];
+                    return `<button ${isHost || myAnswered ? 'disabled' : ''} onclick="App.recordAnswer('${r._myId}', ${idx})" class="${bg} text-white font-bold text-sm p-4 rounded-2xl shadow-md hover:opacity-90 disabled:opacity-60 text-left flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center font-extrabold">${'ABCD'[idx]}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+                ${isHost ? `<div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <button onclick="App.nextRoomQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold text-xs">${t('nextQ')}</button>
+                  <button onclick="App.activeRoom.status='finished'; App.renderRooms(document.getElementById('app-content')); Celebration.fireworks();" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-extrabold text-xs">${t('endQuiz')}</button>
+                </div>` : ''}
+              </div>
+            </div>`;
+          return;
+        }
+
+        // FINISHED: GRAND PODIUM + FULL ORDERED LEADERBOARD (1, 2, 3, 4, 5...)
+        el.innerHTML = `
+          <div id="printable-paper" class="space-y-6 fade-in">
+            <div class="bg-gradient-to-br from-indigo-700 via-purple-700 to-teal-600 text-white rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+              <h2 class="text-2xl sm:text-3xl font-extrabold">🏆 ${escapeHtml(r.title)}</h2>
+              <p class="text-xs text-indigo-100 mt-1">Final Live Race Results • ${r.questions.length} MCQs</p>
+              <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto items-end mt-8">
+                ${[1, 0, 2].map(idx => {
+                  const p = ranked[idx];
+                  const h = idx === 0 ? 'h-36 bg-amber-400 text-slate-900' : idx === 1 ? 'h-28 bg-slate-200 text-slate-900' : 'h-24 bg-orange-300 text-slate-900';
+                  const crown = idx === 0 ? '👑' : idx === 1 ? '🥈' : '🥉';
+                  return `<div class="podium-rise flex flex-col items-center">
+                    <div class="text-2xl mb-1">${p ? p.avatar : '—'}</div>
+                    <div class="text-xs font-extrabold truncate max-w-[95px] mb-1">${p ? escapeHtml(p.name) : '-'}</div>
+                    <div class="${h} w-full rounded-t-2xl flex flex-col items-center justify-center shadow-lg p-1">
+                      <div class="text-xl">${crown}</div>
+                      <div class="text-xs font-extrabold">${idx + 1}</div>
+                      <div class="text-[10px] font-bold">${p ? p.score + ' pts' : ''}</div>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 no-print">
+                <h3 class="font-extrabold text-base">${t('leaderboard')}</h3>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="App.downloadResultsCsv()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">${t('downloadCsv')}</button>
+                  <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">${t('printMarkSheet')}</button>
+                  <button onclick="App.leaveRoom()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Done</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 dark:bg-slate-800 text-xs font-extrabold uppercase">
+                    <tr><th class="p-3 rounded-l-xl">#</th><th class="p-3">Student</th><th class="p-3">Score</th><th class="p-3">Correct</th><th class="p-3 rounded-r-xl">Avg Speed</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${ranked.map((p, i) => `
+                      <tr class="${i < 3 ? 'bg-amber-50/40 dark:bg-amber-950/15 font-extrabold' : 'font-semibold'}">
+                        <td class="p-3">${i === 0 ? '🥇 1' : i === 1 ? '🥈 2' : i === 2 ? '🥉 3' : i + 1}</td>
+                        <td class="p-3">${p.avatar} ${escapeHtml(p.name)}</td>
+                        <td class="p-3 font-mono text-indigo-600 dark:text-indigo-400">${p.score}</td>
+                        <td class="p-3">${p.correct}/${r.questions.length} (${Math.round((p.correct / r.questions.length) * 100)}%)</td>
+                        <td class="p-3">${p.answeredQ >= 0 ? (p.totalTime / Math.max(1, r.questions.length)).toFixed(1) + 's' : '—'}</td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>`;
+      },
+
+      downloadResultsCsv() {
+        if (!this.activeRoom) return;
+        const ranked = this.sortedParticipants();
+        const rows = [['Rank', 'Name', 'Score', 'Correct', 'Total Questions', 'Total Time (s)']];
+        ranked.forEach((p, i) => rows.push([i + 1, p.name, p.score, p.correct, this.activeRoom.questions.length, p.totalTime]));
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `TechLanka_${this.activeRoom.code}_Results.csv`;
+        a.click();
+      },
+
+      leaveRoom() {
+        if (this.roomTimerIv) clearInterval(this.roomTimerIv);
+        this.activeRoom = null;
+        this.renderRooms(document.getElementById('app-content'));
+      },
+
+      // --- PRACTICE MODE WITH MASTERCLASS EXPLANATION ---
+      renderPractice(el) {
+        if (!this.practiceState.q) this.practiceState.q = QuestionEngine.getSet(this.practiceState.subject, 1)[0];
+        const q = this.practiceState.q;
+        el.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-4 fade-in">
+            <div class="flex flex-wrap gap-2 items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                ${['SFT', 'ET', 'BST', 'ICT', 'AGRI'].map(s => `<button onclick="App.practiceState.subject='${s}'; App.practiceState.q=null; App.practiceState.answered=false; App.renderPractice(document.getElementById('app-content'))" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${this.practiceState.subject===s?'bg-indigo-600 text-white':'bg-slate-100 dark:bg-slate-800'}">${s}</button>`).join('')}
+              </div>
+              <button onclick="App.practiceState.q=null; App.practiceState.answered=false; App.renderPractice(document.getElementById('app-content'))" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">New Question →</button>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+              <div class="text-base sm:text-lg font-extrabold">${loc(q.question)}</div>
+              ${q.diagram ? `<div class="svg-diagram-box py-2">${DiagramEngine.render(q.diagram, this.practiceState.answered)}</div>` : ''}
+              <div class="space-y-2.5">
+                ${(q.options[this.state.lang] || q.options.si).map((opt, idx) => {
+                  let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-500';
+                  if (this.practiceState.answered) {
+                    if (idx === q.correctIndex) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+                    else if (idx === this.practiceState.picked) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-800 dark:text-rose-200';
+                  }
+                  return `<button ${this.practiceState.answered ? 'disabled' : ''} onclick="App.answerPractice(${idx})" class="w-full p-3.5 rounded-2xl border-2 text-left text-sm font-bold flex items-center gap-3 ${cls}">
+                    <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border flex items-center justify-center font-extrabold text-xs">${'ABCD'[idx]}</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+              ${this.practiceState.answered ? `
+                <div class="mt-4 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-2 text-xs">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 text-sm">🎓 ${t('masterclass')}</div>
+                  <div class="font-semibold">${loc(q.explanation)}</div>
+                  <div><strong>💡 ${t('memoryTip')}:</strong> ${loc(q.memoryTip)}</div>
+                  <div><strong>🇱🇰 ${t('realWorld')}:</strong> ${loc(q.realWorld)}</div>
+                </div>` : ''}
+            </div>
+          </div>`;
+      },
+
+      answerPractice(idx) {
+        const q = this.practiceState.q;
+        this.practiceState.answered = true;
+        this.practiceState.picked = idx;
+        if (idx === q.correctIndex) {
+          this.practiceState.combo += 1;
+          this.state.xp += 15;
+          Celebration.burst(15, this.practiceState.combo);
+        } else {
+          this.practiceState.combo = 0;
+          AudioFX.playWrong();
+        }
+        this.saveState();
+        this.renderPractice(document.getElementById('app-content'));
+      },
+
+      renderExam(el) {
+        el.innerHTML = `<div class="max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 text-center space-y-4 fade-in">
+          <h2 class="text-xl font-extrabold">⏱️ Timed Exam Mode</h2>
+          <p class="text-xs text-slate-500">Launch a quick 10-question exam sprint with instant grading and Masterclass review.</p>
+          <button onclick="App.practiceState.q=null; App.practiceState.answered=false; App.navigate('practice')" class="px-6 py-3 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-lg">Start Exam Sprint →</button>
+        </div>`;
+      },
+
+      renderFlashcards(el) {
+        const q = BASE_BANK[Math.floor(Math.random() * BASE_BANK.length)];
+        el.innerHTML = `<div class="max-w-md mx-auto space-y-4 fade-in text-center">
+          <h2 class="text-xl font-extrabold">🗂️ 3D Flip Flashcards</h2>
+          <div class="perspective-1000 cursor-pointer" onclick="this.firstElementChild.classList.toggle('rotate-y-180')">
+            <div class="transform-style-3d relative w-full h-64">
+              <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-indigo-600 to-teal-600 text-white rounded-3xl p-6 shadow-xl flex flex-col items-center justify-center">
+                <div class="text-xs font-bold uppercase opacity-75 mb-2">${q.subject} • Tap to Flip</div>
+                <div class="font-extrabold text-base">${loc(q.question)}</div>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white dark:bg-slate-900 border-2 border-emerald-500 rounded-3xl p-6 shadow-xl flex flex-col items-center justify-center">
+                <div class="text-xs font-bold text-emerald-600 mb-2">Answer</div>
+                <div class="font-extrabold text-sm">${loc(q.explanation)}</div>
+              </div>
+            </div>
+          </div>
+          <button onclick="App.renderFlashcards(document.getElementById('app-content'))" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">Next Card →</button>
+        </div>`;
+      },
+
+      renderPdf(el) {
+        el.innerHTML = `<div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4 fade-in">
+          <h2 class="text-xl font-extrabold">📄 PDF Paper Generator (Free)</h2>
+          <p class="text-xs text-slate-500">Generate clean printable A/L question papers in Sinhala, English, or Tamil.</p>
+          <button onclick="window.print()" class="w-full py-3 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-lg">Print / Save Current View as PDF</button>
+        </div>`;
+      },
+
+      renderTutor(el) {
+        el.innerHTML = `<div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4 fade-in">
+          <h2 class="text-xl font-extrabold">🤖 ${t('nav.tutor')}</h2>
+          <div id="tutor-reply" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 text-sm font-medium min-h-[80px]">Ask any A/L SFT, ET, BST, ICT, or AGRI question!</div>
+          <div class="flex gap-2">
+            <input id="tutor-inp" placeholder="Type your question..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+            <button onclick="App.askTutor()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold text-sm">Send</button>
+          </div>
+        </div>`;
+      },
+      askTutor() {
+        const q = document.getElementById('tutor-inp')?.value.trim();
+        if (!q) return;
+        document.getElementById('tutor-reply').textContent = `Tip (${this.state.lang.toUpperCase()}): Break "${q}" into core formulas, draw a quick diagram, and solve 3 past-paper MCQs!`;
+      },
+
+      renderProfile(el) {
+        el.innerHTML = `<div class="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4 fade-in">
+          <h2 class="text-xl font-extrabold">⚙️ ${t('nav.profile')} & Settings</h2>
+          <div class="flex justify-between items-center p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <span class="text-sm font-bold">Language</span>
+            <div class="flex gap-1">
+              <button onclick="App.setLang('si')" class="px-3 py-1 rounded-lg text-xs font-bold ${this.state.lang==='si'?'bg-indigo-600 text-white':''}">සිං</button>
+              <button onclick="App.setLang('en')" class="px-3 py-1 rounded-lg text-xs font-bold ${this.state.lang==='en'?'bg-indigo-600 text-white':''}">EN</button>
+              <button onclick="App.setLang('ta')" class="px-3 py-1 rounded-lg text-xs font-bold ${this.state.lang==='ta'?'bg-indigo-600 text-white':''}">தமிழ்</button>
+            </div>
+          </div>
+          <button onclick="App.openOnboarding()" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">Re-open Setup Wizard</button>
+        </div>`;
+      },
+
+      // --- POMODORO ---
+      openPomodoro() { document.getElementById('pomodoro-modal').classList.replace('hidden', 'flex'); },
+      closePomodoro() { document.getElementById('pomodoro-modal').classList.replace('flex', 'hidden'); },
+      setPomodoroMode(m) { this.pomoSec = m === 'focus50' ? 3000 : m === 'break' ? 300 : 1500; this.updatePomoUI(); },
+      togglePomodoro() {
+        this.pomoRunning = !this.pomoRunning;
+        if (this.pomoRunning) {
+          this.pomoTimer = setInterval(() => {
+            if (this.pomoSec > 0) this.pomoSec--;
+            else { clearInterval(this.pomoTimer); this.pomoRunning = false; Celebration.burst(25, 2, 'Focus Complete! 🎉'); }
+            this.updatePomoUI();
+          }, 1000);
+        } else clearInterval(this.pomoTimer);
+      },
+      resetPomodoro() { clearInterval(this.pomoTimer); this.pomoRunning = false; this.pomoSec = 1500; this.updatePomoUI(); },
+      updatePomoUI() {
+        const m = String(Math.floor(this.pomoSec / 60)).padStart(2, '0');
+        const s = String(this.pomoSec % 60).padStart(2, '0');
+        document.getElementById('pomo-time-text').textContent = `${m}:${s}`;
+        document.getElementById('sidebar-pomo-status').textContent = `${m}:${s} Focus`;
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
